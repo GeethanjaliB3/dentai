@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DentAI</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-brand">🦷 DentAI</div>
+    <div class="nav-right">
+      <span class="nav-user">👤 {{ user }}</span>
+      <a href="/logout" class="nav-logout">Logout</a>
+    </div>
+  </nav>
+
+  <div class="main-layout">
+    <div class="left-panel">
+
+      <!-- Upload Card -->
+      <div class="card upload-card">
+        <div class="upload-icon">📡</div>
+        <h2>Upload Dental X-Ray</h2>
+        <p class="upload-hint">Supports: PNG, JPG, JPEG, BMP, TIFF</p>
+        <div class="drop-zone" id="dropZone">
+          <input type="file" id="fileInput" accept="image/*" hidden>
+          <div class="drop-inner" onclick="document.getElementById('fileInput').click()">
+            <div class="drop-icon">⬆️</div>
+            <div class="drop-text">Click to upload or drag & drop</div>
+            <div class="drop-sub">Dental X-ray images only</div>
+          </div>
+          <img id="previewImg" class="preview-img hidden" alt="Preview">
+        </div>
+        <button class="btn-analyze" id="analyzeBtn" disabled onclick="analyzeImage()">Analyze X-Ray</button>
+      </div>
+
+      <!-- Results Card -->
+      <div class="card results-card hidden" id="resultsCard">
+        <h2>🔬 Analysis Results</h2>
+        <div class="result-badge" id="resultBadge">—</div>
+
+        <!-- DAMAGE GAUGE -->
+        <div class="gauge-container">
+          <svg class="gauge-svg" width="200" height="148" viewBox="0 0 200 148">
+            <defs>
+              <linearGradient id="arcGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%"   stop-color="#22c55e"/>
+                <stop offset="50%"  stop-color="#f59e0b"/>
+                <stop offset="100%" stop-color="#ef4444"/>
+              </linearGradient>
+            </defs>
+            <path id="gaugeTrack" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="14" stroke-linecap="round"/>
+            <path id="gaugeFill"  fill="none" stroke="url(#arcGrad)"          stroke-width="14" stroke-linecap="round"/>
+            <text id="gaugePct" x="100" y="108" text-anchor="middle" font-size="38" font-weight="700" fill="#f1f5f9">0</text>
+            <text               x="100" y="128" text-anchor="middle" font-size="11" fill="#64748b">damage %</text>
+          </svg>
+        </div>
+
+        <div class="metrics-grid">
+          <div class="metric-box"><div class="metric-label">Severity</div><div class="metric-value" id="severity">—</div></div>
+          <div class="metric-box"><div class="metric-label">Caries Prob.</div><div class="metric-value" id="cariesProb">—</div></div>
+          <div class="metric-box"><div class="metric-label">Normal Prob.</div><div class="metric-value" id="normalProb">—</div></div>
+          <div class="metric-box"><div class="metric-label">Damage %</div><div class="metric-value" id="damagePct">—</div></div>
+        </div>
+
+        <div class="urgency-box">
+          <div class="urgency-label">⏰ Visit Urgency</div>
+          <div class="urgency-value" id="visitUrgency">—</div>
+        </div>
+
+        <div class="advice-box" id="adviceBox">—</div>
+        <button class="btn-new" onclick="resetApp()">+ New Analysis</button>
+      </div>
+
+    </div>
+
+    <!-- Chat Panel -->
+    <div class="right-panel">
+      <div class="card chat-card">
+        <div class="chat-header">
+          <span class="chat-icon">🤖</span>
+          <div>
+            <div class="chat-title">DentAI Assistant</div>
+            <div class="chat-sub">Powered by Gemini AI</div>
+          </div>
+          <div class="chat-status" id="chatStatus">● Ready</div>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+          <div class="msg bot-msg">👋 Hello! Upload a dental X-ray to get started, then ask me anything!</div>
+        </div>
+        <div class="chat-input-wrap">
+          <input type="text" id="chatInput" class="chat-input" placeholder="Ask about your results..." onkeydown="if(event.key==='Enter') sendChat()">
+          <button class="chat-send-btn" onclick="sendChat()">➤</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
